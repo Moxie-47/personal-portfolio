@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Prashant — Backend Engineer, DTU CS 2026, Groww intern" />
+  <title>Prashant — Backend Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    /* ── Design tokens ── */
+    :root {
+      --bg:            #09090b;
+      --surface:       #111113;
+      --surface-2:     #18181b;
+      --border:        #27272a;
+      --border-soft:   rgba(39,39,42,0.6);
+      --text:          #f4f4f5;
+      --muted:         #71717a;
+      --muted-2:       #52525b;
+      --accent:        #06b6d4;
+      --accent-dim:    rgba(6,182,212,0.1);
+      --accent-border: rgba(6,182,212,0.25);
+      --mono:          'JetBrains Mono', monospace;
+      --sans:          'Inter', sans-serif;
+    }
+
+    /* ── Reset ── */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    ul { list-style: none; }
+
+    /* ── Layout ── */
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 2rem; }
+    section { padding: 6rem 0; }
+
+    /* ── Nav ── */
+    nav {
+      position: fixed;
+      top: 0; width: 100%;
+      z-index: 100;
+      padding: 1.1rem 0;
+      background: rgba(9,9,11,0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-soft);
+    }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; }
+    .nav-logo { font-family: var(--mono); color: var(--accent); font-size: 0.95rem; font-weight: 500; }
+    .nav-links { display: flex; gap: 2rem; }
+    .nav-links a {
+      font-size: 0.82rem; color: var(--muted); font-weight: 500;
+      letter-spacing: 0.03em; transition: color 0.18s;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--accent); }
+
+    /* ── Button ── */
+    .btn {
+      display: inline-block;
+      padding: 0.7rem 1.6rem;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      border-radius: 4px;
+      transition: background 0.18s;
+      cursor: pointer;
+    }
+    .btn:hover { background: var(--accent-dim); }
+
+    /* ── Section title ── */
+    .section-title {
+      display: flex; align-items: center; gap: 1rem;
+      font-size: 1.6rem; font-weight: 700; margin-bottom: 3rem;
+    }
+    .section-title .num { font-family: var(--mono); font-size: 0.95rem; font-weight: 400; color: var(--accent); }
+    .section-title::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+    /* ── Hero ── */
+    #home { min-height: 100vh; display: flex; align-items: center; padding-top: 5rem; }
+    .hero-tag { font-family: var(--mono); color: var(--accent); font-size: 0.95rem; display: block; margin-bottom: 1.4rem; }
+    .hero-name { font-size: clamp(2.8rem,6vw,5rem); font-weight: 700; line-height: 1.08; letter-spacing: -0.025em; margin-bottom: 0.6rem; }
+    .hero-role { font-size: clamp(1.2rem,2.5vw,1.9rem); color: var(--muted); font-weight: 400; margin-bottom: 1.6rem; }
+    .hero-desc { max-width: 520px; color: var(--muted); margin-bottom: 2.5rem; font-size: 1rem; line-height: 1.8; }
+    .hero-desc a { color: var(--accent); }
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+    /* ── About ── */
+    .about-grid { display: grid; grid-template-columns: 1fr 320px; gap: 4rem; align-items: start; }
+    .about-body p { color: var(--muted); margin-bottom: 1rem; line-height: 1.85; }
+    .about-body p strong { color: var(--text); font-weight: 600; }
+    .about-body p a { color: var(--accent); }
+    .quick-facts { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 1.5rem; }
+    .fact { display: flex; gap: 0.9rem; align-items: flex-start; padding: 0.75rem 0; border-bottom: 1px solid var(--border); }
+    .fact:last-child { border-bottom: none; }
+    .fact-icon { font-size: 1rem; flex-shrink: 0; padding-top: 0.1rem; }
+    .fact-label { font-size: 0.75rem; color: var(--muted); margin-bottom: 0.1rem; }
+    .fact-value { font-size: 0.85rem; font-weight: 500; }
+
+    /* ── Experience ── */
+    .exp-list { display: flex; flex-direction: column; gap: 1.5rem; }
+    .exp-card {
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px;
+      padding: 1.75rem; display: grid; grid-template-columns: 170px 1fr; gap: 1.5rem 2rem;
+      transition: border-color 0.2s;
+    }
+    .exp-card:hover { border-color: var(--accent); }
+    .exp-date { font-family: var(--mono); font-size: 0.78rem; color: var(--muted); line-height: 1.6; padding-top: 0.2rem; }
+    .exp-role { font-size: 1.05rem; font-weight: 600; margin-bottom: 0.2rem; }
+    .exp-company { color: var(--accent); font-size: 0.875rem; font-weight: 500; margin-bottom: 1rem; }
+    .exp-bullets { display: flex; flex-direction: column; gap: 0.45rem; }
+    .exp-bullets li { font-size: 0.875rem; color: var(--muted); padding-left: 1.1rem; position: relative; line-height: 1.65; }
+    .exp-bullets li::before { content: '▸'; color: var(--accent); position: absolute; left: 0; top: 0.1em; font-size: 0.75rem; }
+
+    /* ── Skills ── */
+    .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1.25rem; }
+    .skill-box { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 1.4rem; }
+    .skill-box-title { font-family: var(--mono); font-size: 0.72rem; color: var(--accent); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.9rem; }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+    .tag { padding: 0.28rem 0.7rem; background: var(--accent-dim); border: 1px solid var(--accent-border); color: var(--text); font-size: 0.78rem; border-radius: 4px; font-family: var(--mono); }
+
+    /* ── Projects ── */
+    .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.25rem; }
+    .project-card {
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px;
+      padding: 1.75rem; display: flex; flex-direction: column; transition: border-color 0.2s, transform 0.2s;
+    }
+    .project-card:hover { border-color: var(--accent); transform: translateY(-3px); }
+    .project-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.8rem; }
+    .project-icon { font-size: 1.6rem; }
+    .project-link { font-family: var(--mono); font-size: 0.75rem; color: var(--muted); transition: color 0.18s; }
+    .project-link:hover { color: var(--accent); }
+    .project-name { font-size: 1.05rem; font-weight: 600; margin-bottom: 0.65rem; }
+    .project-desc { font-size: 0.86rem; color: var(--muted); line-height: 1.75; flex: 1; margin-bottom: 1.2rem; }
+    .project-stack { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+    .project-stack span { font-family: var(--mono); font-size: 0.73rem; color: var(--accent); }
+    .project-stack span:not(:last-child)::after { content: ' ·'; color: var(--muted-2); }
+
+    /* ── Achievements ── */
+    .achieve-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.25rem; margin-bottom: 1.25rem; }
+    .stat-card {
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px;
+      padding: 1.75rem 1.5rem; text-align: center; transition: border-color 0.2s;
+    }
+    .stat-card:hover { border-color: var(--accent); }
+    .stat-number { font-family: var(--mono); font-size: 2rem; font-weight: 700; color: var(--accent); line-height: 1; margin-bottom: 0.5rem; }
+    .stat-label { font-size: 0.875rem; font-weight: 600; margin-bottom: 0.25rem; }
+    .stat-sub { font-size: 0.78rem; color: var(--muted); }
+    .achieve-certs { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 1.25rem; }
+    .cert-card {
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px;
+      padding: 1.4rem 1.5rem; display: flex; align-items: flex-start; gap: 1rem; transition: border-color 0.2s;
+    }
+    .cert-card:hover { border-color: var(--accent); }
+    .cert-icon { font-size: 1.5rem; flex-shrink: 0; }
+    .cert-name { font-weight: 600; font-size: 0.9rem; margin-bottom: 0.2rem; }
+    .cert-meta { font-size: 0.78rem; color: var(--muted); font-family: var(--mono); }
+
+    /* ── Education ── */
+    .edu-card {
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px;
+      padding: 2rem 2.25rem; display: flex; align-items: flex-start; gap: 1.75rem;
+    }
+    .edu-icon { font-size: 2.25rem; flex-shrink: 0; }
+    .edu-name { font-size: 1.2rem; font-weight: 700; margin-bottom: 0.2rem; }
+    .edu-degree { color: var(--accent); font-size: 0.9rem; font-weight: 500; margin-bottom: 0.5rem; }
+    .edu-meta { font-family: var(--mono); font-size: 0.78rem; color: var(--muted); }
+
+    /* ── Hobbies ── */
+    .hobbies-wrap { display: flex; flex-wrap: wrap; gap: 0.85rem; }
+    .hobby {
+      display: flex; align-items: center; gap: 0.6rem;
+      padding: 0.65rem 1.3rem;
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 50px;
+      font-size: 0.875rem; transition: border-color 0.2s;
+    }
+    .hobby:hover { border-color: var(--accent); }
+    .hobby-em { font-size: 1.05rem; }
+
+    /* ── Contact ── */
+    #contact { text-align: center; }
+    #contact .section-title { justify-content: center; }
+    #contact .section-title::after { display: none; }
+    .contact-sub { max-width: 480px; margin: 0 auto 2.5rem; color: var(--muted); line-height: 1.85; }
+    .contact-links { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+
+    /* ── Footer ── */
+    footer {
+      border-top: 1px solid var(--border); padding: 2rem;
+      text-align: center; color: var(--muted-2);
+      font-family: var(--mono); font-size: 0.75rem;
+    }
+
+    /* ── Scroll reveal ── */
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.55s ease, transform 0.55s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* ── Responsive ── */
+    @media (max-width: 860px) {
+      .about-grid { grid-template-columns: 1fr; }
+      .exp-card { grid-template-columns: 1fr; gap: 0.5rem; }
+      .exp-date { padding-top: 0; }
+    }
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .projects-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── Nav ── -->
+  <nav>
+    <div class="container nav-inner">
+      <a href="#home" class="nav-logo">prashant.dev</a>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#achievements">Achievements</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main>
+
+    <!-- ── Hero ── -->
+    <section id="home">
+      <div class="container">
+        <span class="hero-tag">Hi, I'm</span>
+        <h1 class="hero-name">Prashant</h1>
+        <div class="hero-role">Backend Engineer &nbsp;·&nbsp; DTU CS '26</div>
+        <p class="hero-desc">
+          I build scalable, production-grade backend systems — from event-driven
+          microservices to distributed rate limiters. Currently at
+          <a href="#experience">Groww</a> on the Stocks-Core team, shipping
+          infrastructure that handles real-time stock transactions.
+        </p>
+        <div class="hero-actions">
+          <a href="mailto:prashants9700@gmail.com" class="btn">Get in touch</a>
+          <a href="#projects" class="btn">View Projects</a>
+          <a href="https://drive.google.com/file/d/1PzyrfBa6AwY9rqMVnC9tvwhx1MGRdN51/view?usp=sharing" target="_blank" class="btn">Resume ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── About ── -->
+    <section id="about" class="reveal">
+      <div class="container">
+        <h2 class="section-title"><span class="num">01.</span> About Me</h2>
+        <div class="about-grid">
+          <div class="about-body">
+            <p>
+              I'm a final-year <strong>Computer Science student at Delhi Technological University</strong>,
+              graduating July 2026. My focus is backend engineering — building distributed systems,
+              designing scalable APIs, and working close to production infrastructure.
+            </p>
+            <p>
+              Currently, I'm a Backend Engineer on the <strong>Stocks-Core team at Groww</strong>
+              in Bangalore, working on mission-critical systems that process real-time stock orders.
+              Before that, I was a Backend Intern at <strong>Vitraya Technologies</strong>, building
+              and optimizing core backend services.
+            </p>
+            <p>
+              Outside of work, I build personal projects that fill real skill gaps —
+              an AI-powered agentic trading engine, a distributed rate limiter with Redis and gRPC,
+              an event-driven order system with Kafka. I'm also an active competitive programmer —
+              <strong>LeetCode Knight (2050 rating)</strong>, 700+ problems solved.
+            </p>
+            <p>
+              Actively seeking <strong>SDE1 roles</strong> at backend-focused product companies,
+              fintech startups, and Tier-1 tech firms in India.
+            </p>
+          </div>
+          <div class="quick-facts">
+            <div class="fact">
+              <span class="fact-icon">📍</span>
+              <div>
+                <div class="fact-label">Location</div>
+                <div class="fact-value">Delhi / Bangalore, India</div>
+              </div>
+            </div>
+            <div class="fact">
+              <span class="fact-icon">🎓</span>
+              <div>
+                <div class="fact-label">Education</div>
+                <div class="fact-value">DTU, B.Tech CS (2026)</div>
+              </div>
+            </div>
+            <div class="fact">
+              <span class="fact-icon">💼</span>
+              <div>
+                <div class="fact-label">Currently at</div>
+                <div class="fact-value">Groww — Stocks-Core</div>
+              </div>
+            </div>
+            <div class="fact">
+              <span class="fact-icon">⚡</span>
+              <div>
+                <div class="fact-label">Open to</div>
+                <div class="fact-value">SDE1 Roles · India</div>
+              </div>
+            </div>
+            <div class="fact">
+              <span class="fact-icon">📧</span>
+              <div>
+                <div class="fact-label">Email</div>
+                <div class="fact-value">prashants9700@gmail.com</div>
+              </div>
+            </div>
+            <div class="fact">
+              <span class="fact-icon">📱</span>
+              <div>
+                <div class="fact-label">Phone</div>
+                <div class="fact-value">+91 82874 35182</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Experience ── -->
+    <section id="experience" class="reveal">
+      <div class="container">
+        <h2 class="section-title"><span class="num">02.</span> Experience</h2>
+        <div class="exp-list">
+
+          <div class="exp-card">
+            <div class="exp-date">Jan 2026 — Jun 2026<br/>Bangalore</div>
+            <div>
+              <div class="exp-role">Backend Engineer Intern</div>
+              <div class="exp-company">Groww · Stocks-Core Team</div>
+              <ul class="exp-bullets">
+                <li>Working on mission-critical infrastructure for real-time stock order processing and transaction management at scale.</li>
+                <li>Building and optimizing microservices in Java and Spring Boot, focused on high-throughput, low-latency systems.</li>
+                <li>Collaborating on system design decisions for scalable, fault-tolerant distributed services in a high-stakes financial platform.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="exp-card">
+            <div class="exp-date">May 2025 — Jul 2025</div>
+            <div>
+              <div class="exp-role">Backend Intern</div>
+              <div class="exp-company">Vitraya Technologies</div>
+              <ul class="exp-bullets">
+                <li>Developed and maintained REST APIs using Node.js and Express for core product features.</li>
+                <li>Worked on PostgreSQL schema design and query optimization to improve database performance.</li>
+                <li>Contributed to backend service improvements that streamlined data processing workflows.</li>
+              </ul>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Skills ── -->
+    <section id="skills" class="reveal">
+      <div class="container">
+        <h2 class="section-title"><span class="num">03.</span> Skills</h2>
+        <div class="skills-grid">
+          <div class="skill-box">
+            <div class="skill-box-title">Languages</div>
+            <div class="skill-tags">
+              <span class="tag">Java</span>
+              <span class="tag">C++</span>
+              <span class="tag">JavaScript</span>
+              <span class="tag">TypeScript</span>
+              <span class="tag">Python</span>
+              <span class="tag">SQL</span>
+            </div>
+          </div>
+          <div class="skill-box">
+            <div class="skill-box-title">Frameworks</div>
+            <div class="skill-tags">
+              <span class="tag">Spring Boot</span>
+              <span class="tag">Node.js</span>
+              <span class="tag">Express</span>
+              <span class="tag">React</span>
+              <span class="tag">gRPC</span>
+            </div>
+          </div>
+          <div class="skill-box">
+            <div class="skill-box-title">Databases</div>
+            <div class="skill-tags">
+              <span class="tag">PostgreSQL</span>
+              <span class="tag">MongoDB</span>
+              <span class="tag">Redis</span>
+              <span class="tag">TimescaleDB</span>
+            </div>
+          </div>
+          <div class="skill-box">
+            <div class="skill-box-title">Infrastructure</div>
+            <div class="skill-tags">
+              <span class="tag">Docker</span>
+              <span class="tag">Kubernetes</span>
+              <span class="tag">Helm</span>
+              <span class="tag">Apache Kafka</span>
+            </div>
+          </div>
+          <div class="skill-box">
+            <div class="skill-box-title">Observability</div>
+            <div class="skill-tags">
+              <span class="tag">Prometheus</span>
+              <span class="tag">Grafana</span>
+            </div>
+          </div>
+          <div class="skill-box">
+            <div class="skill-box-title">Concepts</div>
+            <div class="skill-tags">
+              <span class="tag">System Design</span>
+              <span class="tag">Microservices</span>
+              <span class="tag">Event-Driven</span>
+              <span class="tag">Distributed Systems</span>
+              <span class="tag">DSA</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Projects ── -->
+    <section id="projects" class="reveal">
+      <div class="container">
+        <h2 class="section-title"><span class="num">04.</span> Projects</h2>
+        <div class="projects-grid">
+
+          <div class="project-card">
+            <div class="project-top">
+              <span class="project-icon">🤖</span>
+              <a href="https://github.com/Moxie-47/agentic-trading-engine" target="_blank" class="project-link">GitHub ↗</a>
+            </div>
+            <div class="project-name">Agentic Trading Engine</div>
+            <p class="project-desc">
+              Autonomous paper-trading system for NSE markets. Ingests live stock ticks via
+              Zerodha Kite, maintains belief states about markets and sectors via cognitive agents,
+              and generates probabilistic trade hypotheses. A local LLM extracts market signals
+              from news. Risk-controlled: 1% stop-loss, 2% target, auto square-off at 15:15 IST.
+            </p>
+            <div class="project-stack">
+              <span>Java 21</span>
+              <span>Spring Boot 3</span>
+              <span>React + Vite</span>
+              <span>TimescaleDB</span>
+              <span>Valkey</span>
+              <span>LLM</span>
+              <span>Kite API</span>
+            </div>
+          </div>
+
+          <div class="project-card">
+            <div class="project-top">
+              <span class="project-icon">⚙️</span>
+              <a href="https://github.com/Moxie-47/distributed-rate-limiter" target="_blank" class="project-link">GitHub ↗</a>
+            </div>
+            <div class="project-name">Distributed Rate Limiter</div>
+            <p class="project-desc">
+              Production-grade rate limiting service using a sliding window algorithm implemented
+              in Lua scripting over Redis. Exposes gRPC APIs for inter-service use, fully
+              observable via Prometheus metrics and Grafana dashboards, deployable with Helm charts.
+            </p>
+            <div class="project-stack">
+              <span>Spring Boot 3</span>
+              <span>Redis</span>
+              <span>gRPC</span>
+              <span>Prometheus</span>
+              <span>Grafana</span>
+              <span>Helm</span>
+            </div>
+          </div>
+
+          <div class="project-card">
+            <div class="project-top">
+              <span class="project-icon">📦</span>
+              <a href="https://github.com/Moxie-47/orderflow-microservices" target="_blank" class="project-link">GitHub ↗</a>
+            </div>
+            <div class="project-name">Event-Driven Order System</div>
+            <p class="project-desc">
+              High-throughput order processing system built on a Kafka event pipeline.
+              Orders flow through placement → processing → fulfilment stages as Kafka events,
+              backed by PostgreSQL persistence and fully observable with Prometheus and Grafana.
+            </p>
+            <div class="project-stack">
+              <span>Java 17</span>
+              <span>Spring Boot</span>
+              <span>Kafka</span>
+              <span>PostgreSQL</span>
+              <span>Docker</span>
+              <span>Prometheus</span>
+            </div>
+          </div>
+
+          <div class="project-card">
+            <div class="project-top">
+              <span class="project-icon">💸</span>
+              <a href="https://github.com/Moxie-47/Transaction-App" target="_blank" class="project-link">GitHub ↗</a>
+            </div>
+            <div class="project-name">Transaction App</div>
+            <p class="project-desc">
+              Full-stack digital wallet app inspired by Paytm. Features JWT-based authentication,
+              peer-to-peer money transfers, real-time balance updates, and transaction history —
+              with a React frontend and a Node.js + Express backend.
+            </p>
+            <div class="project-stack">
+              <span>Node.js</span>
+              <span>Express</span>
+              <span>React</span>
+              <span>PostgreSQL</span>
+              <span>JWT Auth</span>
+            </div>
+          </div>
+
+          <div class="project-card">
+            <div class="project-top">
+              <span class="project-icon">⚖️</span>
+              <a href="https://github.com/Moxie-47/Load-Balancer" target="_blank" class="project-link">GitHub ↗</a>
+            </div>
+            <div class="project-name">Load Balancer</div>
+            <p class="project-desc">
+              Custom load balancer implementation supporting multiple traffic distribution
+              strategies. Routes incoming requests across backend servers with configurable
+              algorithms, built from first principles to deeply understand how production
+              load balancers work under the hood.
+            </p>
+            <div class="project-stack">
+              <span>Java</span>
+              <span>Networking</span>
+              <span>Distributed Systems</span>
+            </div>
+          </div>
+
+          <div class="project-card">
+            <div class="project-top">
+              <span class="project-icon">🧠</span>
+              <a href="https://github.com/Moxie-47/Tokenizer" target="_blank" class="project-link">GitHub ↗</a>
+            </div>
+            <div class="project-name">BPE Tokenizer</div>
+            <p class="project-desc">
+              From-scratch C++ implementation of Byte Pair Encoding — the same tokenization
+              algorithm powering GPT and modern LLMs. Handles vocabulary building, merge rule
+              learning, and text encoding/decoding without any external libraries.
+            </p>
+            <div class="project-stack">
+              <span>C++</span>
+              <span>NLP</span>
+              <span>Tokenization</span>
+              <span>LLM Internals</span>
+            </div>
+          </div>
+
+          <div class="project-card">
+            <div class="project-top">
+              <span class="project-icon">💬</span>
+              <a href="https://github.com/Moxie-47/sumvaad" target="_blank" class="project-link">GitHub ↗</a>
+            </div>
+            <div class="project-name">Sumvaad</div>
+            <p class="project-desc">
+              A real-time conversation web app — "sumvaad" (संवाद) means dialogue in Sanskrit.
+              Built with a modern React + Vite frontend for a fast, responsive chat experience.
+            </p>
+            <div class="project-stack">
+              <span>React</span>
+              <span>Vite</span>
+              <span>JavaScript</span>
+            </div>
+          </div>
+
+          <div class="project-card">
+            <div class="project-top">
+              <span class="project-icon">📡</span>
+              <a href="https://github.com/Moxie-47/StreamJi" target="_blank" class="project-link">GitHub ↗</a>
+            </div>
+            <div class="project-name">StreamJi</div>
+            <p class="project-desc">
+              A streaming web application with a JavaScript-powered frontend, deployed live
+              on Vercel. Focuses on delivering a smooth, real-time media streaming interface
+              in the browser.
+            </p>
+            <div class="project-stack">
+              <span>JavaScript</span>
+              <span>HTML</span>
+              <span>CSS</span>
+              <span>Vercel</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Achievements ── -->
+    <section id="achievements" class="reveal">
+      <div class="container">
+        <h2 class="section-title"><span class="num">05.</span> Achievements</h2>
+
+        <div class="achieve-stats">
+          <div class="stat-card">
+            <div class="stat-number">2050</div>
+            <div class="stat-label">LeetCode Rating</div>
+            <div class="stat-sub">Knight Badge · Top 2% globally</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">700+</div>
+            <div class="stat-label">Problems Solved</div>
+            <div class="stat-sub">LeetCode · Consistent solver</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">#287</div>
+            <div class="stat-label">Global Contest Rank</div>
+            <div class="stat-sub">Out of 31,000+ participants</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">#421</div>
+            <div class="stat-label">Global Contest Rank</div>
+            <div class="stat-sub">Out of 33,000+ participants</div>
+          </div>
+        </div>
+
+        <div class="achieve-certs">
+          <a class="cert-card" href="https://drive.google.com/file/d/1B8HGHjeSUPXwl3OymJuNFe1_7ZwvP4E6/view" target="_blank" style="cursor:pointer;">
+            <span class="cert-icon">🏅</span>
+            <div>
+              <div class="cert-name">100xDevs Full Stack Certification</div>
+              <div class="cert-meta">Sept 2025 · Harkirat Singh &nbsp;·&nbsp; <span style="color:var(--accent)">View ↗</span></div>
+            </div>
+          </a>
+          <a class="cert-card" href="https://drive.google.com/file/d/12JpcO3Ol7beYD4lYkHAM-7K5Gjm9CEGQ/view" target="_blank" style="cursor:pointer;">
+            <span class="cert-icon">🥇</span>
+            <div>
+              <div class="cert-name">NPTEL Gold Ranker — Python</div>
+              <div class="cert-meta">IIT Certification Program &nbsp;·&nbsp; <span style="color:var(--accent)">View ↗</span></div>
+            </div>
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ── Education ── -->
+    <section id="education" class="reveal">
+      <div class="container">
+        <h2 class="section-title"><span class="num">06.</span> Education</h2>
+        <div class="edu-card">
+          <span class="edu-icon">🎓</span>
+          <div>
+            <div class="edu-name">Delhi Technological University</div>
+            <div class="edu-degree">B.Tech in Computer Science &amp; Engineering</div>
+            <div class="edu-meta">2022 – 2026 &nbsp;·&nbsp; CGPA: 8.09 / 10</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Hobbies ── -->
+    <section id="hobbies" class="reveal">
+      <div class="container">
+        <h2 class="section-title"><span class="num">07.</span> Outside the Terminal</h2>
+        <div class="hobbies-wrap">
+          <div class="hobby"><span class="hobby-em">🎱</span> Snooker</div>
+          <div class="hobby"><span class="hobby-em">⚽</span> Foosball</div>
+          <div class="hobby"><span class="hobby-em">🏏</span> Cricket</div>
+          <div class="hobby"><span class="hobby-em">🏸</span> Badminton</div>
+          <div class="hobby"><span class="hobby-em">🎸</span> Jamming</div>
+          <div class="hobby"><span class="hobby-em">🎤</span> Singing</div>
+          <div class="hobby"><span class="hobby-em">🎬</span> Making Vlogs</div>
+          <div class="hobby"><span class="hobby-em">🎮</span> Gaming</div>
+          <div class="hobby"><span class="hobby-em">🎥</span> Watching Movies</div>
+          <div class="hobby"><span class="hobby-em">📓</span> Journaling</div>
+          <div class="hobby"><span class="hobby-em">🚶</span> Walking</div>
+          <div class="hobby"><span class="hobby-em">🧠</span> Deep Talks</div>
+          <div class="hobby"><span class="hobby-em">🌍</span> Outings</div>
+          <div class="hobby"><span class="hobby-em">👥</span> Hanging with Friends</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Contact ── -->
+    <section id="contact" class="reveal">
+      <div class="container">
+        <h2 class="section-title"><span class="num">08.</span> Get In Touch</h2>
+        <p class="contact-sub">
+          I'm actively looking for SDE1 roles at backend-focused, product companies.
+          Whether you have an opportunity in mind or just want to talk systems —
+          my inbox is always open.
+        </p>
+        <div class="contact-links">
+          <a href="mailto:prashants9700@gmail.com" class="btn">✉ Email</a>
+          <a href="https://www.linkedin.com/in/prashant-a-4a8485200/" target="_blank" class="btn">LinkedIn ↗</a>
+          <a href="https://github.com/Moxie-47" target="_blank" class="btn">GitHub ↗</a>
+          <a href="https://leetcode.com/u/prashants9700/" target="_blank" class="btn">LeetCode ↗</a>
+          <a href="https://codeforces.com/profile/Moxie_47" target="_blank" class="btn">Codeforces ↗</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>Designed &amp; built by Prashant &nbsp;·&nbsp; prashants9700@gmail.com</p>
+  </footer>
+
+  <script>
+    /* Scroll reveal */
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.08 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    /* Active nav link */
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-links a');
+
+    const onScroll = () => {
+      let current = '';
+      sections.forEach(sec => {
+        if (window.scrollY >= sec.offsetTop - 120) current = sec.id;
+      });
+      navLinks.forEach(link => {
+        link.classList.toggle('active', link.getAttribute('href') === `#${current}`);
+      });
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  </script>
+
+</body>
+</html>
